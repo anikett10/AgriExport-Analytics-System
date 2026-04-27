@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriExport Analytics Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-container">
+      <h1>🌾 AgriExport Analytics System</h1>
+      <nav>
+        <button class="nav-btn active" onclick="showDashboard()">Dashboard</button>
+        <button class="nav-btn" onclick="showAddData()">Add Data</button>
+        <button class="nav-btn" onclick="showProducts()">Products</button>
+        <button class="nav-btn" onclick="showMarkets()">Markets</button>
+        <button class="nav-btn" onclick="showAnalysis()">Analysis</button>
+        <button class="nav-btn" onclick="showPricing()">Pricing</button>
+        <button class="nav-btn" onclick="showSeasonal()">Seasonal</button>
+      </nav>
+      <button class="refresh-btn" onclick="refreshAllData()" title="Refresh data from database">🔄 Refresh</button>
+    </div>
+  </div>
+
+  <!-- Add Data Section -->
+  <div id="addData" class="section">
+    <div class="container">
+      <h2>Add New Data</h2>
+      
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchTab('addProduct')">Add Product</button>
+        <button class="tab-btn" onclick="switchTab('addMarket')">Add Market</button>
+        <button class="tab-btn" onclick="switchTab('addLogistics')">Add Logistics</button>
+      </div>
+
+      <!-- Add Product Form -->
+      <div id="addProduct" class="tab-content active">
+        <form class="data-form" onsubmit="submitProduct(event)">
+          <h3>Add New Product</h3>
+          <div class="form-group">
+            <label>Product Name:</label>
+            <input type="text" id="productName" required placeholder="e.g., Mangoes">
+          </div>
+          <div class="form-group">
+            <label>Category:</label>
+            <select id="productCategory" required>
+              <option value="">Select Category</option>
+              <option value="Fresh Fruits">Fresh Fruits</option>
+              <option value="Dry Fruits">Dry Fruits</option>
+              <option value="Spices">Spices</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cost per Kg ($):</label>
+            <input type="number" id="costPerKg" required min="0.1" step="0.01" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label>Harvest Season:</label>
+            <select id="harvestSeason" required>
+              <option value="">Select Season</option>
+              <option value="Spring">Spring</option>
+              <option value="Summer">Summer</option>
+              <option value="Autumn">Autumn</option>
+              <option value="Winter">Winter</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Production Volume (kg):</label>
+            <input type="number" id="productionVolume" required min="1" placeholder="1000">
+          </div>
+          <button type="submit" class="btn-submit">Add Product</button>
+          <div id="productMessage" class="message"></div>
+        </form>
+      </div>
+
+      <!-- Add Market Form -->
+      <div id="addMarket" class="tab-content">
+        <form class="data-form" onsubmit="submitMarket(event)">
+          <h3>Add New Market</h3>
+          <div class="form-group">
+            <label>Country Name:</label>
+            <input type="text" id="countryName" required placeholder="e.g., USA">
+          </div>
+          <div class="form-group">
+            <label>Demand Level:</label>
+            <select id="demandLevel" required>
+              <option value="">Select Demand</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tariff Percentage (%):</label>
+            <input type="number" id="tariffPercentage" required min="0" max="100" step="0.1" placeholder="5.0">
+          </div>
+          <div class="form-group">
+            <label>Currency Code:</label>
+            <input type="text" id="currencyCode" required placeholder="e.g., USD" maxlength="3">
+          </div>
+          <div class="form-group">
+            <label>Exchange Rate (to USD):</label>
+            <input type="number" id="exchangeRate" required min="0.01" step="0.01" placeholder="1.0">
+          </div>
+          <div class="form-group">
+            <label>Peak Season:</label>
+            <select id="marketSeason" required>
+              <option value="">Select Season</option>
+              <option value="Spring">Spring</option>
+              <option value="Summer">Summer</option>
+              <option value="Autumn">Autumn</option>
+              <option value="Winter">Winter</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-submit">Add Market</button>
+          <div id="marketMessage" class="message"></div>
+        </form>
+      </div>
+
+      <!-- Add Logistics Form -->
+      <div id="addLogistics" class="tab-content">
+        <form class="data-form" onsubmit="submitLogistics(event)">
+          <h3>Add Logistics Details</h3>
+          <div class="form-group">
+            <label>Product:</label>
+            <select id="logisticsProductId" required>
+              <option value="">Select Product</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Market/Country:</label>
+            <select id="logisticsMarketId" required>
+              <option value="">Select Country</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Shipping Cost per Kg ($):</label>
+            <input type="number" id="shippingCostPerKg" required min="0" step="0.01" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label>Shipping Days:</label>
+            <input type="number" id="shippingDays" required min="1" placeholder="10">
+          </div>
+          <div class="form-group">
+            <label>Transport Mode:</label>
+            <select id="transportMode" required>
+              <option value="">Select Mode</option>
+              <option value="Air">Air</option>
+              <option value="Sea">Sea</option>
+              <option value="Road">Road</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-submit">Add Logistics</button>
+          <div id="logisticsMessage" class="message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="dashboard" class="section active">
+    <div class="container">
+      <div class="section-header">
+        <h2>Dashboard Overview</h2>
+        <button class="btn-secondary" onclick="refreshDashboard()">🔄 Refresh</button>
+      </div>
+      
+      <div class="summary-cards">
+        <div class="card">
+          <h3>💰 Total Profit</h3>
+          <p id="totalProfit">-</p>
+        </div>
+        <div class="card">
+          <h3>📦 Total Products</h3>
+          <p id="totalProducts">-</p>
+        </div>
+        <div class="card">
+          <h3>🌍 Best Export Country</h3>
+          <p id="bestCountry">-</p>
+        </div>
+        <div class="card">
+          <h3>💎 Highest Profit</h3>
+          <p id="highestProfit">-</p>
+        </div>
+        <div class="card">
+          <h3>🏪 Total Markets</h3>
+          <p id="totalMarkets">-</p>
+        </div>
+      </div>
+
+      <!-- Quick Recommendations Widget -->
+      <div class="recommendations-widget">
+        <h3>🎯 Quick Recommendations</h3>
+        <div id="recommendationsContent" style="padding: 15px;">
+          <p>Loading recommendations...</p>
+        </div>
+      </div>
+
+      <!-- Top 3 Combinations Table -->
+      <div class="top-combinations">
+        <h3>⭐ Top 3 Best Combinations (Winners)</h3>
+        <table class="data-table" id="top3Table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Product</th>
+              <th>Country</th>
+              <th>Profit/kg</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="4" style="text-align: center;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Low Profit Alert -->
+      <div class="low-profit-alert">
+        <h3>⚠️ Low Profit Alert (Needs Attention)</h3>
+        <table class="data-table" id="lowProfitTable">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Country</th>
+              <th>Profit/kg</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="4" style="text-align: center;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="charts-container">
+        <div class="chart">
+          <canvas id="profitByCountryChart"></canvas>
+        </div>
+        <div class="chart">
+          <canvas id="profitDistributionChart"></canvas>
+        </div>
+        <div class="chart">
+          <canvas id="seasonalTrendsChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <div id="products" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Product Management</h2>
+        <button class="btn-secondary" onclick="loadProducts()">🔄 Refresh</button>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Cost per Kg</th>
+            <th>Harvest Season</th>
+            <th>Production Volume</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productsTableBody">
+          <tr><td colspan="6">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Markets Section -->
+  <div id="markets" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Market Management</h2>
+        <button class="btn-secondary" onclick="loadMarkets()">🔄 Refresh</button>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Country</th>
+            <th>Demand Level</th>
+            <th>Tariff %</th>
+            <th>Currency</th>
+            <th>Exchange Rate</th>
+            <th>Peak Season</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="marketsTableBody">
+          <tr><td colspan="7">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Analysis Section -->
+  <div id="analysis" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Profit Analysis</h2>
+        <button class="btn-secondary" onclick="loadAnalysis()">🔄 Refresh</button>
+      </div>
+      
+      <div class="filter-controls">
+        <input type="text" id="searchInput" placeholder="Search by product or country..." class="search-box">
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Country</th>
+            <th>Total Cost</th>
+            <th>Tariff Cost</th>
+            <th>Profit per Kg</th>
+            <th>Profit Margin %</th>
+          </tr>
+        </thead>
+        <tbody id="analysisTableBody">
+          <tr><td colspan="6">Loading...</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Top 3 Profitable Combinations</h3>
+      <div id="top3Profits"></div>
+
+      <h3>Low Profit (&lt;10%) Combinations</h3>
+      <div id="lowProfits"></div>
+    </div>
+  </div>
+
+  <!-- Pricing Section -->
+  <div id="pricing" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Competitive Pricing Strategy</h2>
+        <button class="btn-secondary" onclick="loadPricing()">🔄 Refresh</button>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Country</th>
+            <th>Cost per Kg</th>
+            <th>Suggested Selling Price</th>
+            <th>Competitive Price</th>
+            <th>Profit Margin %</th>
+          </tr>
+        </thead>
+        <tbody id="pricingTableBody">
+          <tr><td colspan="6">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Seasonal Section -->
+  <div id="seasonal" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Seasonal Export Planning</h2>
+        <button class="btn-secondary" onclick="loadSeasonal()">🔄 Refresh</button>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Harvest Season</th>
+            <th>Country</th>
+            <th>Market Season</th>
+            <th>Match</th>
+            <th>Recommendation</th>
+          </tr>
+        </thead>
+        <tbody id="seasonalTableBody">
+          <tr><td colspan="6">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

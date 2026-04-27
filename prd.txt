@@ -1,0 +1,183 @@
+# 📄 PRODUCT REQUIREMENTS DOCUMENT (PRD)
+
+## 🟢 Project Title
+AgriExport Analytics System using MongoDB
+
+---
+
+## 🔷 1. Overview
+AgriExport Solutions is a system designed to manage and analyze agricultural export data such as fresh fruits, dry fruits, and spices. The system stores and processes data related to products, markets, logistics, and pricing using MongoDB. It provides insights like profit analysis, pricing strategies, and seasonal export planning. A GUI dashboard with charts is included for better visualization and decision-making.
+
+---
+
+## 🔷 2. Objective
+- To store agricultural export data using MongoDB  
+- To analyze profitability and pricing strategies  
+- To identify the best countries for export  
+- To visualize insights using charts and dashboards  
+
+---
+
+## 🔷 3. Tech Stack
+- **Frontend (GUI):** HTML, CSS, JavaScript / React  
+- **Backend:** Node.js, Express.js  
+- **Database:** MongoDB  
+- **Charts/Visualization:** Chart.js  
+
+---
+
+## 🔷 4. Features
+
+### ✅ 4.1 Product Management
+- View all products (mangoes, grapes, cashews, etc.)  
+- Display category, cost structure, and harvest season  
+
+---
+
+### ✅ 4.2 Market Analysis
+- View country details such as demand level, tariffs, and currency  
+- Analyze export markets  
+
+---
+
+### ✅ 4.3 Profit Analysis
+- Calculate:
+  - Total Cost  
+  - Tariff Cost  
+  - Profit per kg  
+- Identify the most profitable country  
+
+---
+
+### ✅ 4.4 Competitive Pricing Strategy
+- Recommend selling price based on total cost and margin  
+- Ensure competitive and profitable pricing  
+
+---
+
+### ✅ 4.5 Profitability Matrix
+- Calculate profit margin for all product-country combinations  
+- Identify:
+  - Top 3 profitable combinations  
+  - Low-profit (<10%) combinations  
+
+---
+
+### ✅ 4.6 Seasonal Export Planning
+- Match harvest seasons with country demand  
+- Recommend best export timing  
+
+---
+
+### ✅ 4.7 Dashboard (Charts)
+- **Bar Chart:** Profit per country  
+- **Pie Chart:** Profit distribution  
+- **Line Chart:** Seasonal trends  
+- **Table:** Detailed product-country analysis  
+
+---
+
+## 🔷 5. Functional Requirements
+- Store and retrieve data from MongoDB  
+- Perform aggregation queries for analysis  
+- Provide APIs for frontend communication  
+- Display results in charts and tables  
+
+---
+
+## 🔷 6. Non-Functional Requirements
+- Fast and efficient query processing  
+- Responsive and user-friendly UI  
+- Scalable database design  
+- Easy maintainability  
+
+---
+
+## 🔷 7. Database Design
+
+### Collections:
+- **products** → product details  
+- **markets** → country information  
+- **logistics** → shipping details  
+- **pricing** → selling prices  
+
+### Key Concept:
+- Relationships handled using MongoDB aggregation (`$lookup`)
+
+---
+
+## 🔷 8. API Endpoints
+- `/products` → fetch all products  
+- `/profit` → profit analysis  
+- `/pricing` → recommended price  
+- `/seasonal` → seasonal planning  
+
+---
+
+## 🔷 9. User Interface (GUI)
+
+### 🖥️ Dashboard Page
+- Displays charts (Bar, Pie, Line)  
+- Summary cards:
+  - Total products  
+  - Best country  
+  - Highest profit  
+
+---
+
+### 📊 Analysis Page
+- Profit table  
+- Top 3 countries  
+
+---
+
+### 📦 Products Page
+- List of all products  
+
+---
+
+## 🔷 10. Workflow
+1. Data is stored in MongoDB collections  
+2. Backend fetches and processes data using aggregation  
+3. APIs send processed data to frontend  
+4. Frontend displays data in charts and tables  
+
+---
+
+## 🔷 11. Expected Output
+- Identification of best export country  
+- Optimized pricing strategy  
+- Profitability insights  
+- Visual representation using charts  
+
+---
+
+## 🔷 12. Future Enhancements
+- AI-based demand prediction  
+- Real-time market data integration  
+- Mobile application  
+- User authentication system  
+
+---
+
+## 🔷 13. Database Connection
+
+The system connects the GUI to MongoDB through a backend server using Node.js and Express.
+
+- MongoDB is connected using Mongoose  
+- Connection string:
+  mongodb://localhost:27017/AgriExportDB  
+
+- Backend acts as an intermediary between frontend and database  
+- APIs fetch and process data using aggregation pipelines  
+- Frontend communicates via HTTP requests and receives JSON responses  
+
+### Flow:
+Frontend (GUI) → Backend (Node.js API) → MongoDB Database  
+
+This ensures secure and structured communication between components.
+
+---
+
+## 🔥 One-Line Summary
+A MongoDB-based analytics system that helps in export decision-making by analyzing profit, pricing, and seasonal trends with visual dashboards.
